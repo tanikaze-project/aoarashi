@@ -1,0 +1,78 @@
+---
+Checks: >
+  *,
+  -abseil-*,
+  -altera-*,
+  -boost-*,
+  -objc-*,
+  -*-braces-around-statements,
+  -*-else-after-return,
+  -*-multiple-inheritance,
+  -*-uppercase-literal-suffix,
+  -clang-analyzer-*,
+  -clang-diagnostic-error,
+  -clang-diagnostic-unused-command-line-argument,
+  -cppcoreguidelines-avoid-do-while,
+  -fuchsia-overloaded-operator,
+  -fuchsia-trailing-return,
+  -google-runtime-operator,
+  -hicpp-named-parameter,
+  -llvm-header-guard,
+  -llvm-include-order,
+  -llvmlibc-callee-namespace,
+  -llvmlibc-implementation-in-namespace,
+  -llvmlibc-inline-function-decl,
+  -llvmlibc-restrict-system-libc-headers,
+  -modernize-use-trailing-return-type,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -readability-function-cognitive-complexity,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-named-parameter,
+  -readability-operators-representation
+
+WarningsAsErrors: '*'
+
+# Not the generated files of aoarashi/details.
+HeaderFilterRegex: '/aoarashi/[^/]*\.h$'
+
+CheckOptions:
+  - { key: bugprone-dangling-handle.HandleClasses, value: "::std::basic_string_view;::std::span" }
+  - { key: bugprone-misplaced-widening-cast.CheckImplicitCasts, value: true }
+  - { key: bugprone-narrowing-conversions.WarnWithinTemplateInstantiation, value: true }
+  - { key: bugprone-narrowing-conversions.PedanticMode, value: true }
+  - { key: bugprone-optional-value-conversion.OptionalTypes, value: "::std::optional,::std::expected" }
+  - { key: bugprone-signed-char-misuse.CharTypedefsToIgnore, value: "::std::int8_t" }
+  - { key: bugprone-suspicious-enum-usage.StrictMode, value: 1 }
+  - { key: cppcoreguidelines-no-malloc.Allocations, value: "::malloc;::std::malloc;::calloc;::std::calloc" }
+  - { key: cppcoreguidelines-no-malloc.Deallocations, value: "::free;::std::free" }
+  - { key: cppcoreguidelines-no-malloc.Reallocations, value: "::realloc;::std::realloc" }
+  - { key: cppcoreguidelines-owning-memory.LegacyResourceProducers, value: "::malloc;::std::malloc;::aligned_alloc;::std::aligned_alloc;::realloc;::std::realloc;::calloc;::std::calloc;::fopen;::std::fopen;::freopen;::std::freopen;::tmpfile;::std::tmpfile" }
+  - { key: cppcoreguidelines-owning-memory.LegacyResourceConsumers, value: "::free;::std::free;::realloc;::std::realloc;::freopen;::std::freopen;::fclose;::std::fclose" }
+  - { key: modernize-use-ranges.UseReversePipe, value: true }
+  - { key: modernize-use-using.IgnoreExternC, value: true }
+  - { key: performance-inefficient-string-concatenation.StrictMode, value: true }
+  - { key: readability-avoid-return-with-void-value.StrictMode, value: false }
+  - { key: readability-identifier-naming.NamespaceCase, value: lower_case }
+  - { key: readability-identifier-naming.NamespaceIgnoredRegexp, value: "^[a-z0-9_]+_$" }
+  - { key: readability-identifier-naming.ClassCase, value: lower_case }
+  - { key: readability-identifier-naming.ClassIgnoredRegexp, value: "^[a-z0-9_]+_$" }
+  - { key: readability-identifier-naming.StructCase, value: lower_case }
+  - { key: readability-identifier-naming.EnumCase, value: lower_case }
+  - { key: readability-identifier-naming.EnumConstantCase, value: lower_case }
+  - { key: readability-identifier-naming.FunctionCase, value: lower_case }
+  - { key: readability-identifier-naming.ClassMemberCase, value: lower_case }
+  - { key: readability-identifier-naming.ParameterCase, value: lower_case }
+  - { key: readability-identifier-naming.ParameterIgnoredRegexp, value: "^[a-z0-9_]+_$" }
+  - { key: readability-identifier-naming.UnionCase, value: lower_case }
+  - { key: readability-identifier-naming.VariableCase, value: lower_case }
+  - { key: readability-identifier-naming.ConstexprVariableCase, value: lower_case }
+  - { key: readability-identifier-naming.TemplateParameterCase, value: CamelCase }
+  - { key: readability-identifier-naming.MacroDefinitionCase, value: UPPER_CASE }
+  - { key: readability-identifier-naming.MacroDefinitionIgnoredRegexp, value: "^[A-Z0-9_]+_$" }
+  # It would turn ! (a >= b && c) into a < b || ! c, which differs for NaNs.
+  - { key: readability-simplify-boolean-expr.SimplifyDeMorgan, value: false }
+  - { key: readability-redundant-access-specifiers.CheckFirstDeclaration, value: true }
+  - { key: readability-redundant-inline-specifier.StrictMode, value: true }

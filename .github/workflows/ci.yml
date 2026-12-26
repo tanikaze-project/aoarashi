@@ -1,0 +1,28 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-26.04
+    steps:
+    - name: stop update man-page
+      run: |
+        echo "set man-db/auto-update false" | sudo debconf-communicate
+        sudo dpkg-reconfigure man-db
+    - parallel:
+      - uses: actions/checkout@v7
+      - uses: wx257osn2/cxx_environment@v3
+        with:
+          version: v20261108
+    - name: clang-format
+      shell: bash
+      run: git ls-files '*.h' '*.inc' | xargs cxx-env-run clang-format-23 --dry-run -Werror
+    - name: clang-tidy
+      shell: bash
+      run: git ls-files '*.h' | xargs -I{} cxx-env-run clang-tidy-23 --quiet {} -- -x c++ -std=c++20 -Iinclude
